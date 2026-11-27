@@ -4,6 +4,130 @@
 
 XNPlayer 是一个基于 mpvEx 的 Android 播放器项目，重点做了完整中文界面、扁平化 UI、mpv 0.42 + AVC 修复，以及一些针对网络播放的实用修正。
 
+## 归档仓库专用说明（2026-11-27）
+
+本仓库是 **XNPlayer v1.1.2 稳定版独立归档**，不是日常开发仓库。
+
+### 归档身份
+
+```text
+源码提交：4972a8648f3f990f21366f04d183212e0f9ece64
+源码性质：v1.1.2 源码快照
+归档 tag：v1.1.2-archive
+产物 Release：https://github.com/Tom0324/XNPlayer-v1.1.2-Archive/releases/tag/v1.1.2-artifacts-visible
+```
+
+### 明确保存的组件
+
+```text
+1. XNPlayer v1.1.2 App 源码
+   - app/src/
+   - build.gradle.kts
+   - settings.gradle.kts
+   - gradle/
+   - docs/
+
+2. v1.1.2 native 内核 AAR
+   - app/libs/mpv-android-avcfix.aar
+   - artifacts/XNPlayer-v1.1.2-mpv-android-avcfix.aar
+
+3. v1.1.2 已签名 APK
+   - artifacts/XNPlayer-v1.1.2-arm64-v8a-CNTrim.apk
+
+4. 校验文件
+   - SHA256SUMS.txt
+   - artifacts/README.md
+```
+
+### v1.1.2 产物校验
+
+```text
+APK SHA256：
+6058ea3142695d66f2414190c9ab007aecc1a459854060102c53fcce79fa05bf
+
+AAR SHA256：
+33092e1ff39517e79ee5eede509374170cf6e5d76fd6b60327f7c56f4461d35e
+```
+
+### 后续维护要用到哪些组件/仓库
+
+本归档仓库只负责保存 v1.1.2 基线。后续升级 mpv / FFmpeg / libplacebo 时，按下面职责使用：
+
+| 用途 | 地址 / 文件 |
+|---|---|
+| v1.1.2 稳定基线 | `https://github.com/Tom0324/XNPlayer-v1.1.2-Archive` |
+| v1.1.2 APK/AAR 下载 | `https://github.com/Tom0324/XNPlayer-v1.1.2-Archive/releases/tag/v1.1.2-artifacts-visible` |
+| v1.1.2 native AAR | `app/libs/mpv-android-avcfix.aar` |
+| 当前 XNPlayer 主开发 | `https://github.com/Tom0324/XNPlayer` |
+| AAR 构建仓库 | `https://github.com/Tom0324/mpv-android-fongmi` |
+| 作者 mpv ISO 内核参考 | `https://github.com/NextPlayerCloud/mpv/tree/NeoPlayer` |
+| 作者 mpv-android FongMi 配方 | `https://github.com/NextPlayerCloud/mpv-android/tree/fongmi` |
+| 作者 AAR 封装参考 | `https://github.com/NextPlayerCloud/mpvlibAndroid/tree/mpv-fongmi` |
+| 作者 FFmpeg 镜像 | `https://github.com/NextPlayerCloud/FFmpeg/tree/release-8.1-fongmi` |
+| 当前 v1.3.0 ISO AAR | `https://github.com/Tom0324/mpv-android-fongmi/releases/tag/native-avcfix-mpv042-iso-neoplayer-ffmpeg8.1-fongmi-20261126` |
+
+### 如何升级 v1.1.2 的内核
+
+不要把新 AAR 直接覆盖到本归档仓库的 `main`。
+
+推荐流程：
+
+```text
+1. 从本仓库复制/新建升级仓库，例如 XNPlayer-v1.1.2-mpv-upgrade
+2. 在 mpv-android-fongmi 仓库构建新 AAR
+3. 验证新 AAR 的 libmpv/libplayer/libffmpeg/JNI 与 AVC 补丁
+4. 替换升级仓库里的 app/libs/mpv-android-avcfix.aar
+5. 升版本
+6. 云端构建 unsigned APK
+7. 本地签名并发布新 Release
+8. 本归档仓库保持不动
+```
+
+### 与 v1.3.0 AAR 是否会冲突
+
+不会，原因如下：
+
+```text
+1. 本仓库 v1.1.2 AAR SHA256：
+   33092e1ff39517e79ee5eede509374170cf6e5d76fd6b60327f7c56f4461d35e
+
+2. 当前 v1.3.0 ISO AAR SHA256：
+   693b481d0d8bc4466e02f5558774c538dd0bf8feb25d6f4e07a26470c010d702
+
+3. 两者是不同文件、不同 Release、不同仓库职责。
+4. v1.1.2 APK 已作为归档产物上传，v1.3.0 构建从未覆盖本仓库产物。
+5. 所有产物都有 SHA256SUMS.txt 与 Release digest 可核对。
+```
+
+### Actions 红叉说明
+
+本仓库 Actions 里两个 `Make release` 失败：
+
+```text
+45930403515
+45931244624
+```
+
+失败点：
+
+```text
+Sign APKs
+java.io.IOException: Tag number over 30 is not supported
+```
+
+原因是归档仓库没有原项目的签名 Secrets，GitHub Actions 试图重新云端签名源码构建产物时失败。
+
+这不影响归档目标：
+
+```text
+- 不影响已上传的 v1.1.2 APK
+- 不影响已上传的 v1.1.2 AAR
+- 不影响源码快照
+- 不影响 SHA256SUMS.txt
+```
+
+本仓库的 APK/AAR 是手工上传并校验过的 Release 资产，不依赖这两个 Actions 成功。
+
 ## 当前状态
 
 最新 Release：
