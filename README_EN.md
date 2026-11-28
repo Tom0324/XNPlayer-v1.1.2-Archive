@@ -1,191 +1,166 @@
-# XNPlayer
+# XNPlayer v1.1.2 Archive
 
-[中文](README.md)
+[中文](README.md) · [Artifacts Release](https://github.com/Tom0324/XNPlayer-v1.1.2-Archive/releases/tag/v1.1.2-artifacts-visible) · [License](LICENSE)
 
-XNPlayer is an Android media player project based on mpvEx, focused on full Chinese localization, a flatter UI, mpv 0.42 with AVC fixes, and practical network playback improvements.
+> Historical archive of XNPlayer v1.1.2. This repository preserves the source snapshot, signed APK, original AAR, and checksums for that release. It is not the active development repository and is not part of any current build chain.
 
-## Current status
+---
 
-Latest release:
+## Archive identity
 
-```text
-https://github.com/Tom0324/XNPlayer/releases
-```
+| Item | Value |
+|---|---|
+| Source snapshot commit | [`4972a8648f3f990f21366f04d183212e0f9ece64`](https://github.com/Tom0324/XNPlayer/commit/4972a8648f3f990f21366f04d183212e0f9ece64) in the private XNPlayer main repository |
+| Archive tag | `v1.1.2-archive` |
+| Artifacts tag | [`v1.1.2-artifacts-visible`](https://github.com/Tom0324/XNPlayer-v1.1.2-Archive/releases/tag/v1.1.2-artifacts-visible) |
+| Current development repo | [Tom0324/XNPlayer](https://github.com/Tom0324/XNPlayer) (private) |
+| Current native factory | [Tom0324/mpv-android-fongmi](https://github.com/Tom0324/mpv-android-fongmi) |
+| Role | Historical archive; read-only usage; do not upgrade on `main` |
 
-Current APK baseline:
+The source commit `4972a86` exists in the private XNPlayer main repository. This archive repository was exported from that commit and does not contain the commit object itself.
 
-```text
-App name: XNPlayer
-ABI: arm64-v8a
-Signature: CN=Trim
-mpv: v0.42.0
-FFmpeg: n9.1
-libplacebo: v7.387.0
-AVC: PTS patch applied
-OpenList: not built in
-```
+---
 
-## What this repo does
+## Archived contents
 
-This repo assembles the final XNPlayer APK:
+This repository preserves:
 
 ```text
-- mpvEx UI shell
-- Android app module
-- full Chinese localization
-- flatter UI
-- WebDAV network playlist fixes
-- real filenames in WebDAV playlists
-- full-page add/edit connection screens
-- tab visibility switches and default startup tab
-- local AVC-fixed mpv AAR
-- arm64-v8a-only build
-- final APK releases
+1. XNPlayer v1.1.2 app source snapshot
+   - app/src/
+   - build.gradle.kts
+   - settings.gradle.kts
+   - gradle/
+   - docs/
+
+2. v1.1.2 native AAR
+   - app/libs/mpv-android-avcfix.aar
+   - artifacts/XNPlayer-v1.1.2-mpv-android-avcfix.aar
+
+3. v1.1.2 signed APK
+   - artifacts/XNPlayer-v1.1.2-arm64-v8a-CNTrim.apk
+
+4. Verification and notes
+   - SHA256SUMS.txt
+   - ARCHIVE_INFO.md
+   - artifacts/README.md
 ```
 
-## Native core repo
+---
 
-The native core is rebuilt in:
+## Artifacts and verification
+
+Release:
+[v1.1.2-artifacts-visible](https://github.com/Tom0324/XNPlayer-v1.1.2-Archive/releases/tag/v1.1.2-artifacts-visible)
+
+| Asset | Size | SHA256 |
+|---|---:|---|
+| `XNPlayer-v1.1.2-arm64-v8a-CNTrim.apk` | 29,865,309 B | `6058ea3142695d66f2414190c9ab007aecc1a459854060102c53fcce79fa05bf` |
+| `XNPlayer-v1.1.2-mpv-android-avcfix.aar` | 17,324,928 B | `33092e1ff39517e79ee5eede509374170cf6e5d76fd6b60327f7c56f4461d35e` |
+
+Local archived files and Release assets have matching SHA256 values. Checksum file:
 
 ```text
-https://github.com/Tom0324/mpv-android-fongmi
+SHA256SUMS.txt
 ```
 
-It owns:
+---
+
+## v1.1.2 baseline
+
+| Item | Value |
+|---|---|
+| App name | XNPlayer |
+| Architecture | `arm64-v8a` |
+| Signature | `CN=Trim` |
+| mpv | v0.42.0 baseline with AVC PTS patch |
+| FFmpeg | n9.1 baseline |
+| libplacebo | v7.387.0 baseline |
+| OpenList | Not bundled |
+| WebDAV ISO | Not supported in this stable baseline |
+
+These versions are historical v1.1.2 baselines, not current XNPlayer or current AAR build targets.
+
+---
+
+## Relationship with current builds
+
+This archive repository is not a dependency of any current build:
+
+- current XNPlayer uses a new AAR from [Tom0324/mpv-android-fongmi](https://github.com/Tom0324/mpv-android-fongmi);
+- the current AAR and the v1.1.2 AAR are different files, different Releases, and different responsibilities;
+- current v1.5.0 HW+ transition fixes, ISO support, and EOF frame reset are not included here;
+- do not overwrite this archive's `main` with a newer AAR.
+
+To upgrade from the v1.1.2 baseline, create or copy a separate upgrade repository, build a new AAR in `mpv-android-fongmi`, verify JNI / AVC / ISO / HW+ markers, bump the version, build unsigned in the cloud, sign locally, and publish a new Release. Keep this archive unchanged.
+
+---
+
+## Actions failures
+
+Two historical `Make release` workflow runs failed because this archive repository does not contain the signing secrets required to re-sign source-built APKs.
+
+This does not affect:
 
 ```text
-- mpv v0.42.0
-- FFmpeg n9.1
-- libplacebo v7.387.0
-- AVC PTS patch
-- mpv-android-avcfix.aar
+- the uploaded v1.1.2 APK
+- the uploaded v1.1.2 AAR
+- the source snapshot
+- SHA256SUMS.txt
 ```
 
-## OpenList policy
+The archived APK and AAR are manually uploaded and verified Release assets; they do not depend on those Actions runs.
 
-OpenList is not built into the app.
+---
 
-Use the standalone OpenList-Mobile APK and connect through WebDAV:
+## Verified sources
 
-```text
-http://127.0.0.1:5244/dav
-```
+| Project | Link | Role | Status |
+|---|---|---|---|
+| XNPlayer main repo | [Tom0324/XNPlayer](https://github.com/Tom0324/XNPlayer) | Historical source origin | Private, current development repo |
+| v1.1.2 archive repo | [Tom0324/XNPlayer-v1.1.2-Archive](https://github.com/Tom0324/XNPlayer-v1.1.2-Archive) | Historical archive | Current repository |
+| Current native factory | [Tom0324/mpv-android-fongmi](https://github.com/Tom0324/mpv-android-fongmi) | Current AAR builds | Current build dependency, not an archive dependency |
+| mpvEx | [marlboro-advance/mpvEx](https://github.com/marlboro-advance/mpvEx) | App UI upstream | Historical UI baseline |
+| mpvKt | [abdallahmehiz/mpvKt](https://github.com/abdallahmehiz/mpvKt) | Compose / mpv upstream | Historical reference |
+| mpv | [mpv-player/mpv](https://github.com/mpv-player/mpv) | Playback engine upstream | Upstream reference |
+| FFmpeg | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | Audio / video decoding upstream | Upstream reference |
+| libplacebo | [haasn/libplacebo](https://github.com/haasn/libplacebo) | Rendering upstream | Upstream reference |
+| OpenList | [OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList) | External file-list service | Not bundled |
+| OpenList-Mobile | [OpenListTeam/OpenList-Mobile](https://github.com/OpenListTeam/OpenList-Mobile) | Standalone Android service | Not bundled |
 
-## ABI
+Historical recipe references only:
 
-Only:
+- [NextPlayerCloud/mpv @ NeoPlayer](https://github.com/NextPlayerCloud/mpv/tree/NeoPlayer)
+- [NextPlayerCloud/mpv-android @ fongmi](https://github.com/NextPlayerCloud/mpv-android/tree/fongmi)
+- [NextPlayerCloud/mpvlibAndroid @ mpv-fongmi](https://github.com/NextPlayerCloud/mpvlibAndroid/tree/mpv-fongmi)
+- [NextPlayerCloud/FFmpeg @ release-8.1-fongmi](https://github.com/NextPlayerCloud/FFmpeg/tree/release-8.1-fongmi)
 
-```text
-arm64-v8a
-```
+---
 
-No v7a, x86, x86_64 or universal builds.
+## Private repository impact
 
-## Versioning note
+This repository is a historical archive and is not a build dependency of any current repository.
 
-Current APK still inherits mpvEx values:
+If changed to private:
 
-```text
-versionName = 1.3.1-1
-versionCode = 1312
-```
+- the current XNPlayer build is unaffected;
+- the current native AAR build is unaffected;
+- the OpenList-Mobile build is unaffected;
+- Release pages and APK / AAR links become visible only to authorized users;
+- anonymous users can no longer download the v1.1.2 archive assets.
 
-Recommended XNPlayer versioning:
+If the historical artifacts are only for personal use, this repository can be made private safely.
 
-```text
-v1.0.5 → versionCode 10005, versionName 1.0.5
-v1.1.0 → versionCode 10100, versionName 1.1.0
-v2.0.0 → versionCode 20000, versionName 2.0.0
-```
+---
 
-Rule:
+## Maintenance principles
 
-```text
-versionCode = major * 10000 + minor * 100 + patch
-```
+1. Keep only the v1.1.2 baseline here.
+2. Do not overwrite `app/libs/mpv-android-avcfix.aar`.
+3. Do not modify archived Release assets.
+4. Use `SHA256SUMS.txt` and Release digests as the verification source of truth.
+5. Develop new features in new repositories, not in this archive.
 
-As long as `applicationId` and signing stay the same, and `versionCode` is greater than 1312, the APK can overwrite-install.
+## License
 
-## Docs
-
-- `docs/REPO_ROLES.md`
-- `docs/CUSTOM_CHANGES.md`
-- `docs/CONFLICTS.md`
-- `docs/MAINTENANCE.md`
-- `docs/VERSION_MATRIX.md`
-- `docs/OPENLIST.md`
-
-## Build
-
-Workflow:
-
-```text
-.github/workflows/ui-shell-unsigned.yml
-```
-
-It:
-
-```text
-1. checks out master
-2. uses local app/libs/mpv-android-avcfix.aar
-3. builds arm64-v8a only
-4. uploads unsigned APK as a Release asset
-```
-
-Final signed APKs are published under XNPlayer releases.
-
-## Acknowledgements
-
-XNPlayer is built on top of several excellent open-source projects. The main sources and their roles are listed below.
-
-### Direct foundation
-
-- [mpvEx](https://github.com/marlboro-advance/mpvEx)  
-  Base UI and Android project. The XNPlayer UI shell comes from mpvEx.
-
-- [mpvKt](https://github.com/mpvKt/mpvKt)  
-  Upstream Kotlin/Android player project that provided part of the Compose UI and mpv integration baseline.
-
-- [mpv / mpv-android](https://github.com/mpv-player/mpv)  
-  Core playback engine and Android JNI foundation. XNPlayer uses mpv `v0.42.0` with an AVC PTS patch.
-
-- [FFmpeg](https://github.com/FFmpeg/FFmpeg)  
-  Audio/video decoding and processing. The current native AAR uses `n9.1`.
-
-- [libplacebo](https://github.com/haasn/libplacebo)  
-  High-quality rendering library. The current native AAR uses stable `v7.387.0`.
-
-### Android / UI
-
-- [Jetpack Compose](https://developer.android.com/jetpack/compose)
-- [Material 3](https://m3.material.io/)
-- [AndroidX](https://developer.android.com/jetpack/androidx)
-- [Kotlin](https://kotlinlang.org/)
-
-### Local UI / resource reference
-
-- NeoPlayer 1.7.5 Beta3  
-  Some Chinese strings, colors, themes, fonts and layout ideas were referenced from the user-provided Beta3 APK decompilation. They are used as local UI/text references, not as direct Beta3 source code.
-
-### External companion, not bundled
-
-- [OpenList-Mobile](https://github.com/OpenListTeam/OpenList-Mobile)  
-  OpenList is not bundled into XNPlayer. Install OpenList-Mobile separately and connect through WebDAV:
-  ```text
-  http://127.0.0.1:5244/dav
-  ```
-
-- [OpenList](https://github.com/OpenListTeam/OpenList)  
-  Used as an external file-list service, not packaged into the APK.
-
-### Historical reference, not used in the current mainline
-
-- [AListLiteAndroid](https://github.com/Tom0324/AListLiteAndroid)  
-  Used only for earlier experiments with built-in OpenList. It is not part of the current mainline.
-
-Full acknowledgement notes:
-
-```text
-docs/ACKNOWLEDGEMENTS.md
-```
-
+This project is licensed under the [Apache License 2.0](LICENSE). Third-party dependencies and upstream projects are governed by their own licenses.
